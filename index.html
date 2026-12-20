@@ -255,6 +255,64 @@
     color: var(--ink-soft);
   }
 
+  body > .toplink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: .9rem;
+    color: var(--accent);
+    letter-spacing: .08em;
+  }
+  .character-notes {
+    margin: 32px 0 0;
+    border: 1px solid var(--sub-pale);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+  .character-notes summary {
+    padding: 15px 16px;
+    min-height: 48px;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: .055em;
+    text-align: center;
+    cursor: pointer;
+    list-style-position: inside;
+    text-indent: 0;
+  }
+  .character-notes summary::marker { color: var(--accent-soft); }
+  .character-notes summary span {
+    display: inline-block;
+    font-size: .86rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .character-notes summary:hover,
+  .character-notes[open] summary { background: var(--sub-fade); }
+  .character-notes summary:focus-visible, .toplink:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .character-notes > div { padding: 1px clamp(12px, 3vw, 28px) 6px; }
+  #toc .note {
+    margin: 22px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--sub-fade);
+    color: var(--accent);
+    letter-spacing: .16em;
+    text-align: center;
+    text-indent: 0;
+  }
+  @media (max-width: 480px) {
+    .character-notes summary span { display: block; }
+    .character-notes h3 { letter-spacing: .04em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
   /* 目次 */
   .toc {
     list-style: none;
@@ -639,7 +697,7 @@
 </style>
 </head>
 <body id="top">
-  <a class="toplink" href="#top">▲ 目次</a>
+  <a class="toplink" href="#toc">▲ 目次</a>
 
   <header class="hero">
     <div class="moon" aria-hidden="true"></div>
@@ -666,7 +724,7 @@
       <h2>作品紹介</h2>
       <p class="lead">山あいの小さな村、星守村。村外れの森には、子供たちが「鏡穴」と呼ぶ古い洞窟がある。</p>
       <p>ある夜、少年・天沢燈真は、空が裂けるような轟音を聞く。けれど、その音を聞いたのは燈真だけだった。</p>
-      <p>隕石が落ちたと思って向かった洞窟の奥で、燈真は肉体を失った星法官カナタと出会う。そこから、鏡・水面・月光をめぐる戦いが始まる。</p>
+      <p>光を追って、燈真は鏡穴の奥へ踏み込む。足もとの水たまりに映る自分の顔。そのさらに奥で、誰かが目を開けた。</p>
       <p>敵は人間そのものではない。人の善なる心に寄生し、それを未来の災厄へ反転させる闇の種――虚星種。</p>
       <p><strong>未来の悪人を倒すのではない。悪になる未来から、その人を救い出す物語。</strong></p>
     </section>
@@ -674,17 +732,30 @@
     <section id="characters" class="panel">
       <h2>主要キャラクター</h2>
       <h3>天沢 燈真｜あまさわ とうま</h3>
-      <p>星守村に暮らす十二歳の少年。怖がりで抱え込みがちだが、人の痛みに気づける。星法官カナタと出会い、ミラーリンクの力を得る。</p>
-      <h3>星法官カナタ</h3>
-      <p>肉体を失った星法官。燈真の中に宿り、虚星種を祓うために力を貸す。合理的で感情に疎いが、燈真との共闘を通じて変化していく。</p>
+      <p>星守村に暮らす十二歳。あの夜、村でただ一人、空が割れる音を聞いた。怖がりだけれど、誰かの痛みにはすぐに気づく。</p>
+      <h3>カナタ</h3>
+      <p>水面の向こうから燈真に語りかける謎の存在。二人は、鏡を通して入れ替わる。</p>
       <h3>朝倉 陽太｜あさくら ようた</h3>
-      <p>燈真の幼なじみで親友。明るく行動派。燈真を支えたいと思う一方で、秘密にされる寂しさを抱える。</p>
+      <p>燈真の幼なじみで、いちばんの親友。村はずれの「鏡穴」は、二人だけの秘密基地だ。</p>
       <h3>水瀬 澪｜みなせ みお</h3>
-      <p>月光路を夢で見る少女。見えないものの気配を絵として描く、静かな感応者。</p>
-      <h3>星法官アマツ</h3>
-      <p>村で「守り神」と呼ばれていた存在の正体。数百年前、虚星種を封じるために地球へ残った星法官。</p>
-      <h3>クロハ</h3>
-      <p>封印された虚星種の残滓から生まれた黒い影。人の善性を反転させ、満月に開く月光路を汚そうとする。</p>
+      <p>絵を描くのが好きな少女。夢の中で何度も見た光の道を、スケッチブックに描きとめる。</p>
+      <details class="character-notes">
+        <summary>人物の詳細を読む<span>（ネタバレあり）</span></summary>
+        <div data-nosnippet>
+          <h3>天沢 燈真｜あまさわ とうま</h3>
+          <p>星守村に暮らす十二歳の少年。怖がりで抱え込みがちだが、人の痛みに気づける。星法官カナタと出会い、ミラーリンクの力を得る。</p>
+          <h3>星法官カナタ</h3>
+          <p>肉体を失った星法官。燈真の中に宿り、虚星種を祓うために力を貸す。合理的で感情に疎いが、燈真との共闘を通じて変化していく。</p>
+          <h3>朝倉 陽太｜あさくら ようた</h3>
+          <p>燈真の幼なじみで親友。明るく行動派。燈真を支えたいと思う一方で、秘密にされる寂しさを抱える。</p>
+          <h3>水瀬 澪｜みなせ みお</h3>
+          <p>月光路を夢で見る少女。見えないものの気配を絵として描く、静かな感応者。</p>
+          <h3>星法官アマツ</h3>
+          <p>村で「守り神」と呼ばれていた存在の正体。数百年前、虚星種を封じるために地球へ残った星法官。</p>
+          <h3>クロハ</h3>
+          <p>封印された虚星種の残滓から生まれた黒い影。人の善性を反転させ、満月に開く月光路を汚そうとする。</p>
+        </div>
+      </details>
     </section>
 
     <section id="toc" class="panel">
@@ -704,15 +775,8 @@
         <li><a href="#ep11">第11話　器の限界</a></li>
         <li><a href="#ep12">第12話　守り神の帰還</a></li>
       </ul>
-      <p class="note">※このHTMLは全文掲載用の読書ページです。第0話〜第12話の本文は流し込み済みです。</p>
+      <p class="note">第一部　全13話</p>
     </section>
-
-    <!--
-      重要：このHTMLはWeb公開用の全文読書版です。
-      別canvas「星鏡の守人 ライトノベル本文」を原稿本体として保持し、
-      本HTMLには第0話〜第12話の本文を流し込み済みです。
-      1ファイル完結・スマホ対応・目次ジャンプ対応です。
-    -->
 
     <article id="ep0" class="chapter">
       <div class="chapter-title"><div class="episode">第0話</div><h2>星の音</h2></div>
@@ -6498,7 +6562,7 @@
         <p>燈真は窓の外の細い月を一度だけ見て、ノートに向き直った。</p>
         <p class='note'>第一部　天裂洞の少年　了</p>
       </div>
-      <div class="navline"><a href="#ep11">前へ：第11話</a><a href="#top">目次へ戻る</a></div>
+      <div class="navline"><a href="#ep11">前へ：第11話</a><a href="#toc">目次へ戻る</a></div>
     </article>
   </main>
 
@@ -6525,44 +6589,3 @@
   </script>
 </body>
 </html>
-
-<!--
-============================================================
-最終確認ログ
-============================================================
-
-確認対象：星鏡の守人 -Mirror Guardian-｜第一部 天裂洞の少年 Web読書版 HTML
-確認範囲：目次、前後リンク、本文流し込み、HTML構造、スマホ表示
-
-1. 目次リンク
-   - #ep0〜#ep12 まで、目次側リンクと article id の対応を確認済み。
-   - 作品紹介 #intro、登場人物 #characters、目次 #toc、本文開始 #ep0 の導線も設定済み。
-
-2. 各話の前後リンク
-   - 第0話：次へ #ep1
-   - 第1話〜第11話：前後リンクを連番で設定済み。
-   - 第12話：前へ #ep11、目次へ戻る #top を設定済み。
-
-3. 未流し込みプレースホルダー
-   - 本文中の「ここに貼り込みます」「次工程で完全版」等の可視プレースホルダーは撤去済み。
-   - 目次注記も「第0話〜第12話の本文は流し込み済み」に更新済み。
-
-4. HTMLタグ構造
-   - 各話は article.chapter → .chapter-title → .chapter-body → .navline の構成で統一。
-   - 本文段落は <p>、内的台詞・通信的台詞は <blockquote><p>...</p></blockquote> に統一。
-   - main、footer、script、body、html の閉じタグを保持。
-
-5. スマホ表示向け調整
-   - 560px以下で本文サイズ、行間、左右余白、blockquote余白を調整済み。
-   - 目次・前後リンクのタップ領域を広げるため、.navline a に min-height を設定。
-   - アンカー移動時に見出しが画面上端へ詰まりすぎないよう scroll-margin-top を設定。
-   - 長文折り返し対策として overflow-wrap: break-word を設定済み。
-
-6. 公開時メモ
-   - 自社サイトやVercel等で公開する場合、このファイル名は index.html 推奨。
-   - note／カクヨムへ流用する場合は、HTMLではなく原稿本文canvasから投稿用本文を抽出する。
-   - 本HTMLは1ファイル完結型。画像を追加する場合は hero セクションにキービジュアルを追加する。
-
-確認結果：公開前HTMLとして大きな構造崩れは見当たらない。本文・目次・前後導線は一通り整合済み。
-============================================================
--->
